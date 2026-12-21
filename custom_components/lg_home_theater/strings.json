@@ -1,0 +1,13 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "LG Home Theater",
+        "description": "Turn on the receiver and enter its local IPv4 address. A DHCP reservation is recommended.",
+        "data": {"host": "IP address", "name": "Device name"}
+      }
+    },
+    "error": {"cannot_connect": "No valid response from the LG remote service.", "invalid_host": "Enter a valid local IPv4 address."},
+    "abort": {"already_configured": "This device is already configured."}
+  }
+}

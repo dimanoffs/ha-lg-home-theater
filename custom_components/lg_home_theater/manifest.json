@@ -1,0 +1,12 @@
+{
+  "domain": "lg_home_theater",
+  "name": "LG Home Theater",
+  "codeowners": ["@dimanoffs"],
+  "config_flow": true,
+  "documentation": "https://github.com/dimanoffs/ha-lg-home-theater",
+  "issue_tracker": "https://github.com/dimanoffs/ha-lg-home-theater/issues",
+  "iot_class": "local_polling",
+  "integration_type": "device",
+  "requirements": [],
+  "version": "0.1.0b1"
+}

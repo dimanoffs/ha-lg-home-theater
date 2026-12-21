@@ -1,0 +1,28 @@
+"""LG Home Theater integration."""
+import asyncio
+
+from homeassistant.const import Platform
+from .const import DOMAIN
+
+
+def get_lock(hass):
+    """Share local UDP port across all config entries."""
+    return hass.data.setdefault(DOMAIN, {}).setdefault("udp_lock", asyncio.Lock())
+
+
+async def async_setup_entry(hass, entry):
+    """Set up a device from a config entry."""
+    from .coordinator import LGCoordinator
+    from .api import LGClient
+
+    client = LGClient(entry.data["host"], get_lock(hass))
+    coordinator = LGCoordinator(hass, entry, client)
+    await coordinator.async_config_entry_first_refresh()
+    entry.runtime_data = coordinator
+    await hass.config_entries.async_forward_entry_setups(entry, [Platform.MEDIA_PLAYER])
+    return True
+
+
+async def async_unload_entry(hass, entry):
+    """Unload device platforms."""
+    return await hass.config_entries.async_unload_platforms(entry, [Platform.MEDIA_PLAYER])

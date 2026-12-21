@@ -1,0 +1,94 @@
+"""Standard library tests of framing, XML parsing and UDP transport."""
+import asyncio
+import importlib
+import pathlib
+import socket
+import sys
+import types
+import unittest
+
+# Import the protocol module without loading Home Assistant.
+pkg = types.ModuleType("lg_home_theater")
+pkg.__path__ = [str(pathlib.Path(__file__).resolve().parents[1] / "custom_components" / "lg_home_theater")]
+sys.modules[pkg.__name__] = pkg
+api = importlib.import_module("lg_home_theater.api")
+
+XML = b"<envelope><ROAPError>200</ROAPError><device><name>WakeOnLan</name></device><serviceList><service><name>netrcu</name><feature><supportKeySet><name>3DSound</name></supportKeySet></feature></service></serviceList></envelope>"
+
+
+def varint(value):
+    out = bytearray()
+    while value >= 128:
+        out.append((value & 127) | 128)
+        value >>= 7
+    out.append(value)
+    return bytes(out)
+
+
+def integer(n, value):
+    return varint(n << 3) + varint(value)
+
+
+def blob(n, value):
+    return varint((n << 3) | 2) + varint(len(value)) + value
+
+
+def reply(index, chunk, size):
+    inner = (integer(1, 2) + blob(3, integer(4, 0)) +
+             integer(4, index) + blob(8, chunk) +
+             integer(9, len(chunk)) + integer(10, size))
+    return integer(1, 2) + blob(4, integer(1, 3) + blob(4, inner))
+
+
+class ProtocolTests(unittest.TestCase):
+    def test_keys(self):
+        self.assertEqual(api.key_packet(25, 2).hex(), "080312002a080801120408191002")
+        self.assertEqual(api.key_packet(24, 1).hex(), "080312002a080801120408181001")
+
+    def test_xml(self):
+        self.assertEqual(api.parse_capabilities(XML)["services"], ["netrcu"])
+        with self.assertRaises(api.LGError):
+            api.parse_capabilities(b"<!DOCTYPE x><x/>")
+
+    def test_fragments(self):
+        part = b"x" * 140
+        self.assertEqual(api.capability_chunk(reply(2, part, 250)), (2, part, 250))
+        self.assertIsNone(api.capability_chunk(b"\x80"))
+        self.assertIsNone(api.capability_chunk(reply(1, part, 4)))
+
+
+class UDPTests(unittest.IsolatedAsyncioTestCase):
+    async def asyncSetUp(self):
+        self.server = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+        self.server.bind(("127.0.0.1", 0))
+        self.server.setblocking(False)
+        self.client = api.LGClient("127.0.0.1", asyncio.Lock(), port=self.server.getsockname()[1], local_port=0, timeout=0.3)
+
+    async def asyncTearDown(self):
+        self.server.close()
+
+    async def test_capabilities(self):
+        async def server():
+            loop = asyncio.get_running_loop()
+            msg, addr = await loop.sock_recvfrom(self.server, 4096)
+            self.assertEqual(msg, api.CAPABILITIES_REQUEST)
+            await loop.sock_sendto(self.server, reply(2, XML[100:], len(XML)), addr)
+            await loop.sock_sendto(self.server, reply(1, XML[:100], len(XML)), addr)
+        result, _ = await asyncio.gather(self.client.capabilities(), server())
+        self.assertIn("WakeOnLan", result["device_features"])
+
+    async def test_volume_key(self):
+        async def server():
+            loop = asyncio.get_running_loop()
+            for state in (2, 1):
+                packet, _ = await loop.sock_recvfrom(self.server, 4096)
+                self.assertEqual(packet, api.key_packet(25, state))
+        await asyncio.gather(self.client.send_key(25), server())
+
+    async def test_timeout(self):
+        with self.assertRaises(api.LGError):
+            await self.client.capabilities()
+
+
+if __name__ == "__main__":
+    unittest.main()
