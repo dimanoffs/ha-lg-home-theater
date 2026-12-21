@@ -1,18 +1,55 @@
 # Changelog
 
-## 0.1.0-beta.2 (2026-12-22)
+[На русском](CHANGELOG.ru.md)
 
-- Added media player power-off and a dedicated power-off button.
-- Added 24 experimental remote-control buttons.
-- Added address reconfiguration without replacing the existing device or media player.
-- Extended Russian and English translations and redacted diagnostics.
-- Expanded protocol and UDP loopback tests.
-- Added custom repository installation instructions for Home Assistant Marketplace / HACS.
+Changes are listed newest first. Experimental controls are not advertised as verified hardware functions. Both versions are pre-releases.
 
-The command codes and transport are locally tested; the new HA entities and experimental buttons still require hardware testing.
+## [0.1.0-beta.2](https://github.com/dimanoffs/ha-lg-home-theater/releases/tag/v0.1.0-beta.2) · 2026-12-22
 
-## 0.1.0-beta.1
+### Added
+- Power-off via `media_player.turn_off` and a dedicated power-off button.
+- 24 experimental remote-control buttons:
+  - audio: mute toggle;
+  - inputs: cycle input and alternative input menu;
+  - navigation: Home, Menu, Back, Up, Down, Left, Right, OK;
+  - playback: Play, Pause, Stop, Next, Previous, Fast forward, Rewind, Repeat, Subtitle;
+  - four color keys.
+- Configuration flow for changing the IP address of the same receiver without replacing its existing media player or device record.
+- English and Russian names for the new entities.
 
-- Initial local UDP integration, with relative volume controls and capability polling.
-- UI setup and redacted diagnostics.
-- Volume up/down confirmed on LG BH7530TB in Home Assistant.
+### Changed
+- Diagnostics now report power-off support, lack of power-on support and experimental key codes.
+- Protocol and UDP loopback tests extended from 6 to 9.
+- Added Marketplace/HACS installation documentation, GitHub issue template and protocol-test workflow.
+
+### Verification
+- Relative volume up/down: verified on LG BH7530TB with beta.1 in HA 2026.12.3.
+- Power-off packet: verified directly on the receiver; the new HA entity itself still requires testing.
+- All 9 local automated tests passed. The 24 experimental commands are not hardware-verified on BH7530TB.
+
+### Known limitations
+- No network power-on (standard Wake-on-LAN was unsuccessful on the tested unit).
+- No absolute volume or confirmed mute, input and playback state.
+- A successful HA action indicates transmission, not confirmation of execution.
+- Other receiver models are untested.
+
+### Upgrade
+The integration domain and existing entity unique ID are unchanged. Install the updated files and restart HA with the receiver on. Do not remove and re-add the existing integration.
+
+## [0.1.0-beta.1](https://github.com/dimanoffs/ha-lg-home-theater/releases/tag/v0.1.0-beta.1) · 2026-12-21
+
+### Added
+- Initial local LG AV Remote-compatible UDP transport (port 9741) with press/release framing and capability-response parsing.
+- One receiver media player with relative volume up and down.
+- Reachability and capability polling every 30 seconds; unavailable on a failed response.
+- UI setup by local IPv4 address, duplicate-address check and English/Russian translations.
+- Redacted diagnostics, manifest and initial HACS repository structure.
+- Six protocol and UDP loopback tests.
+
+### Verification
+- Relative volume up/down confirmed on LG BH7530TB in HA 2026.12.3 after the beta was prepared.
+
+### Known limitations
+- No power control, mute, input switching, playback control or absolute volume.
+- No network power-on or IP reconfiguration from the UI.
+- Other models untested.

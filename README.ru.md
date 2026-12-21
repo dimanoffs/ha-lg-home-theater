@@ -1,6 +1,6 @@
 # LG Home Theater для Home Assistant
 
-[English documentation](README.md) · [История изменений](CHANGELOG.md)
+[English documentation](README.md) · [История изменений](CHANGELOG.ru.md)
 
 Локальная интеграция для домашних кинотеатров LG, поддерживающих протокол старого приложения LG AV Remote. Неофициальный проект.
 
