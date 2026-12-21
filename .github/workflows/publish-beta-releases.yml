@@ -29,5 +29,6 @@ jobs:
       - name: Publish beta.3 branding update
         run: |
           if ! gh release view v0.1.0-beta.3 >/dev/null 2>&1; then
-            gh release create v0.1.0-beta.3 --target 6985adbba0a5b23317e6e5d13f876825cf3d1fa6 --title "0.1.0 Beta 3" --prerelease --latest=false --notes "Branding-only update: original Home Assistant integration icon in 256 and 512 px and repository README logo. No changes to remote commands, state, config or protocol. Full changelog: https://github.com/dimanoffs/ha-lg-home-theater/blob/main/CHANGELOG.md"
+            gh api "repos/$GH_REPO/contents/custom_components/lg_home_theater/manifest.json?ref=$GITHUB_SHA" --jq .content | base64 --decode | jq -e '.version == "0.1.0b3"'
+            gh release create v0.1.0-beta.3 --target "$GITHUB_SHA" --title "0.1.0 Beta 3" --prerelease --latest=false --notes "Branding-only update: original Home Assistant integration icon in 256 and 512 px and repository README logo. No changes to remote commands, state, config or protocol. Full changelog: https://github.com/dimanoffs/ha-lg-home-theater/blob/main/CHANGELOG.md"
           fi
