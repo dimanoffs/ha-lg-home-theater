@@ -1,0 +1,108 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "LG Home Theater",
+        "description": "Turn on the receiver and enter its local IPv4 address. A DHCP reservation is recommended.",
+        "data": {
+          "host": "IP address",
+          "name": "Device name"
+        }
+      },
+      "reconfigure": {
+        "title": "Change IP address",
+        "description": "Turn on the same receiver and enter its new address.",
+        "data": {
+          "host": "IP address"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "No valid response from the LG remote service.",
+      "invalid_host": "Enter a valid local IPv4 address."
+    },
+    "abort": {
+      "already_configured": "This device is already configured.",
+      "reconfigure_successful": "Address updated."
+    }
+  },
+  "entity": {
+    "button": {
+      "mute": {
+        "name": "Test: Mute toggle"
+      },
+      "input_next": {
+        "name": "Test: Cycle input"
+      },
+      "input_menu": {
+        "name": "Test: Input menu (alternative)"
+      },
+      "home": {
+        "name": "Test: Home"
+      },
+      "menu": {
+        "name": "Test: Menu"
+      },
+      "back": {
+        "name": "Test: Back"
+      },
+      "up": {
+        "name": "Test: Up"
+      },
+      "down": {
+        "name": "Test: Down"
+      },
+      "left": {
+        "name": "Test: Left"
+      },
+      "right": {
+        "name": "Test: Right"
+      },
+      "ok": {
+        "name": "Test: OK"
+      },
+      "play": {
+        "name": "Test: Play"
+      },
+      "pause": {
+        "name": "Test: Pause"
+      },
+      "stop": {
+        "name": "Test: Stop"
+      },
+      "next": {
+        "name": "Test: Next"
+      },
+      "previous": {
+        "name": "Test: Previous"
+      },
+      "fast_forward": {
+        "name": "Test: Fast forward"
+      },
+      "rewind": {
+        "name": "Test: Rewind"
+      },
+      "repeat": {
+        "name": "Test: Repeat"
+      },
+      "subtitle": {
+        "name": "Test: Subtitle"
+      },
+      "blue": {
+        "name": "Test: Blue key"
+      },
+      "green": {
+        "name": "Test: Green key"
+      },
+      "red": {
+        "name": "Test: Red key"
+      },
+      "yellow": {
+        "name": "Test: Yellow key"
+      },
+      "power_off": {
+        "name": "Power off"
+      }
+    }
+  }
+}
