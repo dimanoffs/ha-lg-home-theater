@@ -1,12 +1,14 @@
 # LG Home Theater for Home Assistant
 
+<img src="custom_components/lg_home_theater/brand/icon.png" alt="LG Home Theater integration icon" width="96" height="96">
+
 [![Install via Home Assistant Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=dimanoffs&repository=ha-lg-home-theater&category=integration)
 
 [Русская документация](README.ru.md) · [Changelog](CHANGELOG.md) · [Report an issue](https://github.com/dimanoffs/ha-lg-home-theater/issues/new/choose)
 
 Experimental local integration for legacy LG AV Remote-compatible receivers. Not an official LG product.
 
-**Status:** 0.1.0-beta.2. Relative volume up/down confirmed with beta.1 on LG BH7530TB in Home Assistant 2026.12.3, and power off confirmed by directly sending the UDP key. New beta entities still need hardware testing. Other models are not verified.
+**Status:** 0.1.0-beta.3 (branding update; controls unchanged from beta.2). Relative volume up/down confirmed with beta.1 on LG BH7530TB in Home Assistant 2026.12.3, and power off confirmed by directly sending the UDP key. New beta entities still need hardware testing. Other models are not verified.
 
 ## Features
 - Relative volume up/down and power off via media player, plus a separate power-off button.

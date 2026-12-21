@@ -2,7 +2,16 @@
 
 [На русском](CHANGELOG.ru.md)
 
-Changes are listed newest first. Experimental controls are not advertised as verified hardware functions. Both versions are pre-releases.
+Changes are listed newest first. Experimental controls are not advertised as verified hardware functions. All listed versions are pre-releases.
+
+## [0.1.0-beta.3](https://github.com/dimanoffs/ha-lg-home-theater/releases/tag/v0.1.0-beta.3) · 2026-12-22
+
+### Added
+- Original square integration icon in 256 × 256 and 512 × 512 PNG sizes, shipped locally in `brand/` for Home Assistant 2026.3+.
+- Project icon in both README files.
+
+### Changed
+- Branding only; remote commands, device identifiers, configuration and protocol are unchanged from beta.2.
 
 ## [0.1.0-beta.2](https://github.com/dimanoffs/ha-lg-home-theater/releases/tag/v0.1.0-beta.2) · 2026-12-22
 
