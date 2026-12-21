@@ -1,0 +1,28 @@
+name: Publish historical beta releases
+
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-beta-releases.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Publish beta.1 from original archive
+        run: |
+          if ! gh release view v0.1.0-beta.1 >/dev/null 2>&1; then
+            gh release create v0.1.0-beta.1 --target 6133b5cd809293da466be6da7a3246a661eea2a6 --title "0.1.0 Beta 1" --prerelease --latest=false --notes "Historical beta (2026-12-21): relative volume up and down, local UDP transport, capability polling, UI setup and redacted diagnostics. Volume up/down verified on LG BH7530TB. No power, mute, input or playback controls. Full changelog: https://github.com/dimanoffs/ha-lg-home-theater/blob/main/CHANGELOG.md"
+          fi
+      - name: Publish beta.2
+        run: |
+          if ! gh release view v0.1.0-beta.2 >/dev/null 2>&1; then
+            gh release create v0.1.0-beta.2 --target bb4eb5fa20715b782b244ee6b951c2a5f1d90dd9 --title "0.1.0 Beta 2" --prerelease --latest=false --notes "Beta (2026-12-22): power-off, 24 experimental remote keys, IP reconfiguration, expanded translations and diagnostics. Nine protocol tests passed. New entities still need hardware testing. Full changelog: https://github.com/dimanoffs/ha-lg-home-theater/blob/main/CHANGELOG.md"
+          fi
