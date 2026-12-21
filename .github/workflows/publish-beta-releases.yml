@@ -26,3 +26,8 @@ jobs:
           if ! gh release view v0.1.0-beta.2 >/dev/null 2>&1; then
             gh release create v0.1.0-beta.2 --target bb4eb5fa20715b782b244ee6b951c2a5f1d90dd9 --title "0.1.0 Beta 2" --prerelease --latest=false --notes "Beta (2026-12-22): power-off, 24 experimental remote keys, IP reconfiguration, expanded translations and diagnostics. Nine protocol tests passed. New entities still need hardware testing. Full changelog: https://github.com/dimanoffs/ha-lg-home-theater/blob/main/CHANGELOG.md"
           fi
+      - name: Publish beta.3 branding update
+        run: |
+          if ! gh release view v0.1.0-beta.3 >/dev/null 2>&1; then
+            gh release create v0.1.0-beta.3 --target 6985adbba0a5b23317e6e5d13f876825cf3d1fa6 --title "0.1.0 Beta 3" --prerelease --latest=false --notes "Branding-only update: original Home Assistant integration icon in 256 and 512 px and repository README logo. No changes to remote commands, state, config or protocol. Full changelog: https://github.com/dimanoffs/ha-lg-home-theater/blob/main/CHANGELOG.md"
+          fi
