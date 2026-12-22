@@ -28,9 +28,6 @@ Already configured receivers can be offline during a Home Assistant restart; the
 
 The minimum declared Home Assistant version is 2026.12.0. Only the BH7530TB and the HA 2026.12.3 installation have been tested so far. The project is not yet listed in the default Marketplace catalog.
 
-## Manual upgrade from beta.1
-Replace the existing `custom_components/lg_home_theater` folder with the new one and restart Home Assistant. An already configured receiver may remain off at startup; entities remain unavailable until the receiver answers. The existing config entry and media player unique ID are preserved. If the address has changed or you want to use a hostname, open the integration's menu and select Reconfigure, then enter the current IP or local DNS name. Only use this for the same physical receiver.
-
 ## Manual installation
 1. Copy the `custom_components/lg_home_theater` directory into your Home Assistant configuration's `custom_components` folder.
 2. Restart Home Assistant.

@@ -56,9 +56,6 @@ Changes are listed newest first. Experimental controls are not advertised as ver
 - A successful HA action indicates transmission, not confirmation of execution.
 - Other receiver models are untested.
 
-### Upgrade
-The integration domain and existing entity unique ID are unchanged. Install the updated files and restart HA with the receiver on. Do not remove and re-add the existing integration.
-
 ## [0.1.0-beta.1](https://github.com/dimanoffs/ha-lg-home-theater/releases/tag/v0.1.0-beta.1) · 2026-12-21
 
 ### Added
