@@ -2,10 +2,12 @@
 from __future__ import annotations
 
 import asyncio
+import ipaddress
 import socket
 import xml.etree.ElementTree as ET
 
 from .const import PORT
+from .host import is_unicast_address
 
 CAPABILITIES_REQUEST = bytes.fromhex("080112001a06080322020802")
 MAX_XML = 16384
@@ -116,11 +118,30 @@ class LGClient:
         self.local_port = local_port
         self.timeout = timeout
 
-    def _socket(self) -> socket.socket:
+    async def resolve_host(self) -> str:
+        """Resolve a local DNS name asynchronously; numeric IP needs no DNS."""
+        try:
+            return str(ipaddress.IPv4Address(self.host))
+        except ValueError:
+            pass
+        try:
+            async with asyncio.timeout(self.timeout):
+                records = await asyncio.get_running_loop().getaddrinfo(
+                    self.host, self.port, family=socket.AF_INET,
+                    type=socket.SOCK_DGRAM,
+                )
+        except (OSError, TimeoutError) as exc:
+            raise LGError("Cannot resolve receiver hostname") from exc
+        addresses = {ipaddress.IPv4Address(record[4][0]) for record in records}
+        if len(addresses) != 1 or not all(map(is_unicast_address, addresses)):
+            raise LGError("Receiver hostname must resolve to one unicast IPv4 address")
+        return str(addresses.pop())
+
+    def _socket(self, address: str) -> socket.socket:
         sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
         try:
             sock.bind(("0.0.0.0", self.local_port))
-            sock.connect((self.host, self.port))
+            sock.connect((address, self.port))
             sock.setblocking(False)
             return sock
         except BaseException:
@@ -129,10 +150,11 @@ class LGClient:
 
     async def capabilities(self) -> dict:
         """Request capabilities; reassemble all response fragments."""
+        address = await self.resolve_host()
         async with self.lock:
             try:
                 loop = asyncio.get_running_loop()
-                with self._socket() as sock:
+                with self._socket(address) as sock:
                     await loop.sock_sendall(sock, CAPABILITIES_REQUEST)
                     fragments: dict[int, bytes] = {}
                     total = None
@@ -160,10 +182,11 @@ class LGClient:
     async def send_key(self, key: int) -> None:
         """Send press and release; no execution acknowledgement is available."""
         press, release = key_packet(key, 2), key_packet(key, 1)
+        address = await self.resolve_host()
         async with self.lock:
             try:
                 loop = asyncio.get_running_loop()
-                with self._socket() as sock:
+                with self._socket(address) as sock:
                     async with asyncio.timeout(self.timeout):
                         await loop.sock_sendall(sock, press)
                         try:

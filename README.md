@@ -8,34 +8,34 @@
 
 Experimental local integration for legacy LG AV Remote-compatible receivers. Not an official LG product.
 
-**Status:** 0.1.0-beta.3 (branding update; controls unchanged from beta.2). Relative volume up/down confirmed with beta.1 on LG BH7530TB in Home Assistant 2026.12.3, and power off confirmed by directly sending the UDP key. New beta entities still need hardware testing. Other models are not verified.
+**Status:** 0.1.0-beta.4 (offline startup fix and hostname support; controls unchanged). Relative volume up/down confirmed with beta.1 on LG BH7530TB in Home Assistant 2026.12.3, and power off confirmed by directly sending the UDP key. New beta entities still need hardware testing. Other models are not verified.
 
 ## Features
 - Relative volume up/down and power off via media player, plus a separate power-off button.
 - 24 independently testable candidate buttons for mute, inputs, navigation, playback, subtitles, repeat, and color keys.
 - Reachability and device capabilities via local polling.
-- UI setup, IP address reconfiguration, Russian/English translations and redacted diagnostics.
+- UI setup and reconfiguration by IPv4 address or locally resolvable hostname, Russian/English translations and redacted diagnostics.
 - No cloud, credentials, or external dependencies.
 
-No absolute volume, confirmed mute/input/playback state, or network power-on. A non-responding receiver is unavailable; this does not prove that it is powered off. Network power-on (including standard Wake-on-LAN) was not successful on the tested BH7530TB. HDMI-CEC can wake the receiver independently.
+Already configured receivers can be offline during a Home Assistant restart; the integration loads and polls every 30 seconds. No absolute volume, confirmed mute/input/playback state, or network power-on. A non-responding receiver is unavailable; this does not prove that it is powered off. Network power-on (including standard Wake-on-LAN) was not successful on the tested BH7530TB. HDMI-CEC can wake the receiver independently.
 
 ## Install or upgrade via Marketplace / HACS
 
 1. Open the installation link above, or add `https://github.com/dimanoffs/ha-lg-home-theater` as a custom repository, category **Integration**.
-2. Download LG Home Theater (the default branch currently contains the beta).
-3. Turn on the receiver and restart Home Assistant.
-4. For a first installation, add **LG Home Theater** under Settings > Devices & services, using the local IPv4 address. If already configured, do not add it again.
+2. Enable the Pre-release option on the repository page, then download LG Home Theater. Custom repository updates may take up to 48 hours to appear; use the repository version menu to choose a newer available version.
+3. Restart Home Assistant. An already configured receiver can remain off.
+4. For a first installation, add **LG Home Theater** under Settings > Devices & services, using its local IPv4 address or a hostname that resolves to one IPv4 address. Turn the receiver on for first-time setup. If already configured, do not add it again.
 
 The minimum declared Home Assistant version is 2026.12.0. Only the BH7530TB and the HA 2026.12.3 installation have been tested so far. The project is not yet listed in the default Marketplace catalog.
 
 ## Manual upgrade from beta.1
-Replace the existing `custom_components/lg_home_theater` folder with the new one and restart Home Assistant. Turn on the receiver before starting HA so it can answer the first discovery poll. The existing config entry and media player unique ID are preserved. If the IP has changed, open the integration's menu and select Reconfigure, then enter the current IP. Only use this for the same physical receiver.
+Replace the existing `custom_components/lg_home_theater` folder with the new one and restart Home Assistant. An already configured receiver may remain off at startup; entities remain unavailable until the receiver answers. The existing config entry and media player unique ID are preserved. If the address has changed or you want to use a hostname, open the integration's menu and select Reconfigure, then enter the current IP or local DNS name. Only use this for the same physical receiver.
 
 ## Manual installation
 1. Copy the `custom_components/lg_home_theater` directory into your Home Assistant configuration's `custom_components` folder.
 2. Restart Home Assistant.
-3. Turn on the receiver. Go to Settings > Devices & services > Add integration > LG Home Theater. Enter the receiver IPv4 address and name.
-4. Reserve the IP in DHCP. UDP port 9741 must be reachable in the LAN, and local port 9741 must be available to Home Assistant. Do not expose the port to the internet.
+3. Turn on the receiver. Go to Settings > Devices & services > Add integration > LG Home Theater. Enter the receiver IPv4 address or locally resolvable hostname and display name.
+4. A DHCP reservation remains recommended for IP-based setup. Hostname-based setup requires local DNS (or mDNS if supported by HA) and one unicast IPv4 address. The name is resolved before each exchange; IPv6-only names are not supported. UDP port 9741 must be reachable in the LAN, and local port 9741 must be available to Home Assistant. Do not expose the port to the internet.
 
 Set up and use the integration only on your own local devices. If the receiver stops responding even in LG AV Remote, check its network connection and restart the receiver.
 

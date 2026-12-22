@@ -3,23 +3,23 @@
     "step": {
       "user": {
         "title": "LG Home Theater",
-        "description": "Turn on the receiver and enter its local IPv4 address. A DHCP reservation is recommended.",
+        "description": "Turn on the receiver. Enter its IPv4 address or a hostname resolved by your local DNS.",
         "data": {
-          "host": "IP address",
+          "host": "IP address or hostname",
           "name": "Device name"
         }
       },
       "reconfigure": {
-        "title": "Change IP address",
-        "description": "Turn on the same receiver and enter its new address.",
+        "title": "Change address or hostname",
+        "description": "Turn on the same receiver and enter its new IPv4 address or hostname.",
         "data": {
-          "host": "IP address"
+          "host": "IP address or hostname"
         }
       }
     },
     "error": {
-      "cannot_connect": "No valid response from the LG remote service.",
-      "invalid_host": "Enter a valid local IPv4 address."
+      "cannot_connect": "Could not resolve the hostname or get a response from the LG remote service.",
+      "invalid_host": "Enter a valid IPv4 address or hostname."
     },
     "abort": {
       "already_configured": "This device is already configured.",

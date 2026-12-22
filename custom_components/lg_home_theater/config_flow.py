@@ -1,6 +1,4 @@
 """UI config flow."""
-import ipaddress
-
 import voluptuous as vol
 from homeassistant import config_entries
 from homeassistant.const import CONF_HOST, CONF_NAME
@@ -8,28 +6,46 @@ from homeassistant.const import CONF_HOST, CONF_NAME
 from . import get_lock
 from .api import LGClient, LGError
 from .const import DOMAIN
+from .host import normalize_host
 
 
 class LGConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
-    """Configure a local IPv4 device."""
+    """Configure a local IPv4 address or hostname."""
 
     VERSION = 1
+
+    async def _host_in_use(self, client, exclude_entry_id=None):
+        """Detect aliases of an already configured, currently resolvable address."""
+        address = await client.resolve_host()
+        for other in self.hass.config_entries.async_entries(DOMAIN):
+            if other.entry_id == exclude_entry_id:
+                continue
+            other_host = other.data.get(CONF_HOST)
+            if other_host == client.host:
+                return True
+            try:
+                other_address = await LGClient(other_host, get_lock(self.hass)).resolve_host()
+            except LGError:
+                continue
+            if other_address == address:
+                return True
+        return False
 
     async def async_step_user(self, user_input=None):
         errors = {}
         if user_input is not None:
             try:
-                address = ipaddress.IPv4Address(user_input[CONF_HOST].strip())
-                if address.is_multicast or address.is_unspecified or address.is_loopback or address.is_reserved:
-                    raise ValueError
-                host = str(address)
+                host = normalize_host(user_input[CONF_HOST])
             except ValueError:
                 errors[CONF_HOST] = "invalid_host"
             else:
                 await self.async_set_unique_id(host)
                 self._abort_if_unique_id_configured()
                 try:
-                    await LGClient(host, get_lock(self.hass)).capabilities()
+                    client = LGClient(host, get_lock(self.hass))
+                    if await self._host_in_use(client):
+                        return self.async_abort(reason="already_configured")
+                    await client.capabilities()
                 except LGError:
                     errors["base"] = "cannot_connect"
                 else:
@@ -52,10 +68,7 @@ class LGConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         errors = {}
         if user_input is not None:
             try:
-                address = ipaddress.IPv4Address(user_input[CONF_HOST].strip())
-                if address.is_multicast or address.is_unspecified or address.is_loopback or address.is_reserved:
-                    raise ValueError
-                host = str(address)
+                host = normalize_host(user_input[CONF_HOST])
             except ValueError:
                 errors[CONF_HOST] = "invalid_host"
             else:
@@ -63,7 +76,10 @@ class LGConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                        for other in self.hass.config_entries.async_entries(DOMAIN)):
                     return self.async_abort(reason="already_configured")
                 try:
-                    await LGClient(host, get_lock(self.hass)).capabilities()
+                    client = LGClient(host, get_lock(self.hass))
+                    if await self._host_in_use(client, entry.entry_id):
+                        return self.async_abort(reason="already_configured")
+                    await client.capabilities()
                 except LGError:
                     errors["base"] = "cannot_connect"
                 else:

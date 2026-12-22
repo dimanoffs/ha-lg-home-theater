@@ -4,6 +4,20 @@
 
 Changes are listed newest first. Experimental controls are not advertised as verified hardware functions. All listed versions are pre-releases.
 
+## [0.1.0-beta.4](https://github.com/dimanoffs/ha-lg-home-theater/releases/tag/v0.1.0-beta.4) · 2026-12-22
+
+### Fixed
+- Existing config entries now load even when the receiver is offline at startup. Entities are unavailable until the receiver replies; periodic polling resumes without a Home Assistant restart.
+- First-time setup still validates a live receiver.
+
+### Added
+- IPv4 or locally resolvable DNS hostname in setup and reconfiguration. DNS is resolved asynchronously per exchange; numerical IPv4 addresses bypass DNS.
+- Alias duplicate checks for currently resolvable entries, updated translations, and regression tests (14 tests total, including a simulated HA offline startup and recovery).
+
+### Limitations
+- Hostnames must resolve to one unicast IPv4 address; no automatic discovery or IPv6 support.
+- Network unavailability does not confirm that power is off. Existing entity IDs and command mappings are unchanged.
+
 ## [0.1.0-beta.3](https://github.com/dimanoffs/ha-lg-home-theater/releases/tag/v0.1.0-beta.3) · 2026-12-22
 
 ### Added

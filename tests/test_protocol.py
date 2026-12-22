@@ -6,6 +6,7 @@ import socket
 import sys
 import types
 import unittest
+from unittest.mock import AsyncMock, patch
 
 # Import the protocol module without loading Home Assistant.
 pkg = types.ModuleType("lg_home_theater")
@@ -13,6 +14,7 @@ pkg.__path__ = [str(pathlib.Path(__file__).resolve().parents[1] / "custom_compon
 sys.modules[pkg.__name__] = pkg
 api = importlib.import_module("lg_home_theater.api")
 const = importlib.import_module("lg_home_theater.const")
+host = importlib.import_module("lg_home_theater.host")
 
 XML = b"<envelope><ROAPError>200</ROAPError><device><name>WakeOnLan</name></device><serviceList><service><name>netrcu</name><feature><supportKeySet><name>3DSound</name></supportKeySet></feature></service></serviceList></envelope>"
 
@@ -61,6 +63,16 @@ class ProtocolTests(unittest.TestCase):
         for key, state in ((-1, 1), (128, 1), (1, 3)):
             with self.assertRaises(ValueError):
                 api.key_packet(key, state)
+
+    def test_hostname_validation(self):
+        for value, expected in (("  LG-HTS.Local ", "lg-hts.local"),
+                                ("lg-hts", "lg-hts"),
+                                ("192.168.2.114", "192.168.2.114")):
+            self.assertEqual(host.normalize_host(value), expected)
+        for value in ("", "http://lg-hts", "lg-hts:9741", "a..b",
+                      "999.1.1.1", "127.0.0.1", "224.0.0.1", "::1", "-abc"):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                host.normalize_host(value)
 
     def test_xml(self):
         self.assertEqual(api.parse_capabilities(XML)["services"], ["netrcu"])
@@ -114,6 +126,27 @@ class UDPTests(unittest.IsolatedAsyncioTestCase):
             for key in keys:
                 await self.client.send_key(key)
         await asyncio.gather(sender(), server())
+
+    async def test_hostname_resolves_again_after_ip_change(self):
+        client = api.LGClient("lg-hts.local", asyncio.Lock())
+        records = lambda ip: [(socket.AF_INET, socket.SOCK_DGRAM, 17, "", (ip, 9741))]
+        resolver = AsyncMock(side_effect=[records("192.0.2.10"), records("192.0.2.11")])
+        with patch.object(asyncio.get_running_loop(), "getaddrinfo", resolver):
+            self.assertEqual(await client.resolve_host(), "192.0.2.10")
+            self.assertEqual(await client.resolve_host(), "192.0.2.11")
+        self.assertEqual(resolver.await_count, 2)
+
+    async def test_hostname_resolution_failure(self):
+        client = api.LGClient("lg-hts.local", asyncio.Lock())
+        resolver = AsyncMock(side_effect=socket.gaierror("not found"))
+        with patch.object(asyncio.get_running_loop(), "getaddrinfo", resolver):
+            with self.assertRaises(api.LGError):
+                await client.capabilities()
+
+    async def test_numeric_ip_does_not_use_dns(self):
+        with patch.object(asyncio.get_running_loop(), "getaddrinfo", AsyncMock()) as resolver:
+            self.assertEqual(await self.client.resolve_host(), "127.0.0.1")
+        resolver.assert_not_awaited()
 
     async def test_timeout(self):
         with self.assertRaises(api.LGError):

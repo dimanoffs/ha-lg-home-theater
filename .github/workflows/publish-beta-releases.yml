@@ -32,3 +32,9 @@ jobs:
             gh api "repos/$GH_REPO/contents/custom_components/lg_home_theater/manifest.json?ref=$GITHUB_SHA" --jq .content | base64 --decode | jq -e '.version == "0.1.0b3"'
             gh release create v0.1.0-beta.3 --target "$GITHUB_SHA" --title "0.1.0 Beta 3" --prerelease --latest=false --notes "Branding-only update: original Home Assistant integration icon in 256 and 512 px and repository README logo. No changes to remote commands, state, config or protocol. Full changelog: https://github.com/dimanoffs/ha-lg-home-theater/blob/main/CHANGELOG.md"
           fi
+      - name: Publish beta.4 offline startup and hostname support
+        run: |
+          if ! gh release view v0.1.0-beta.4 >/dev/null 2>&1; then
+            gh api "repos/$GH_REPO/contents/custom_components/lg_home_theater/manifest.json?ref=$GITHUB_SHA" --jq .content | base64 --decode | jq -e '.version == "0.1.0b4"'
+            gh release create v0.1.0-beta.4 --target "$GITHUB_SHA" --title "0.1.0 Beta 4" --prerelease --latest=false --notes "Fix: already configured receivers can remain offline during Home Assistant startup; entities recover automatically when the receiver replies. Added local DNS hostname support for setup and reconfiguration. Existing IP configurations and commands unchanged. Enable pre-releases in Marketplace. 14 local tests passed; offline setup is tested with a mock Home Assistant coordinator. Full changelog: https://github.com/dimanoffs/ha-lg-home-theater/blob/main/CHANGELOG.md"
+          fi
