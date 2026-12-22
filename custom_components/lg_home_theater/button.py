@@ -1,23 +1,23 @@
-"""Independent, stateless test keys. No assumed mute, input or playback state."""
+"""Independent, stateless remote keys. No assumed mute, input or playback state."""
 from homeassistant.components.button import ButtonEntity
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from .api import LGError
-from .const import DOMAIN, KEY_POWER, TEST_KEYS
+from .const import DOMAIN, KEY_POWER, REMOTE_KEYS
 
 
 async def async_setup_entry(hass, entry, async_add_entities):
-    """Expose candidates individually for a single manual test pass."""
+    """Expose individual remote control commands."""
     async_add_entities(
         LGKeyButton(entry, name, key, icon)
-        for name, (key, icon) in {**TEST_KEYS, "power_off": (KEY_POWER, "mdi:power")}.items()
+        for name, (key, icon) in {**REMOTE_KEYS, "power_off": (KEY_POWER, "mdi:power")}.items()
     )
 
 
 class LGKeyButton(CoordinatorEntity, ButtonEntity):
-    """Send one candidate key without claiming it was executed."""
+    """Send one remote key without claiming it was executed."""
 
     _attr_has_entity_name = True
 

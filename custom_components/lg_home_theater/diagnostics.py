@@ -1,5 +1,5 @@
 """Redacted diagnostics."""
-from .const import TEST_KEYS
+from .const import REMOTE_KEYS
 
 
 async def async_get_config_entry_diagnostics(hass, entry):
@@ -13,5 +13,6 @@ async def async_get_config_entry_diagnostics(hass, entry):
         "absolute_volume_supported": False,
         "power_off_supported": True,
         "power_on_supported": False,
-        "experimental_keys": {name: key for name, (key, _) in TEST_KEYS.items()},
+        "remote_keys": {name: key for name, (key, _) in REMOTE_KEYS.items()},
+        "experimental_keys": {"subtitle": REMOTE_KEYS["subtitle"][0]},
     }

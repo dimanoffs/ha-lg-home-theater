@@ -29,79 +29,127 @@
   "entity": {
     "button": {
       "mute": {
-        "name": "Test: Mute toggle"
+        "name": "Mute toggle"
       },
       "input_next": {
-        "name": "Test: Cycle input"
+        "name": "Optical / TV sound"
       },
       "input_menu": {
-        "name": "Test: Input menu (alternative)"
+        "name": "Cycle source (FUNCTION)"
       },
       "home": {
-        "name": "Test: Home"
+        "name": "Home"
       },
       "menu": {
-        "name": "Test: Menu"
+        "name": "Info / Menu"
       },
       "back": {
-        "name": "Test: Back"
+        "name": "Back"
       },
       "up": {
-        "name": "Test: Up"
+        "name": "Up"
       },
       "down": {
-        "name": "Test: Down"
+        "name": "Down"
       },
       "left": {
-        "name": "Test: Left"
+        "name": "Left"
       },
       "right": {
-        "name": "Test: Right"
+        "name": "Right"
       },
       "ok": {
-        "name": "Test: OK"
+        "name": "OK"
       },
       "play": {
-        "name": "Test: Play"
+        "name": "Play"
       },
       "pause": {
-        "name": "Test: Pause"
+        "name": "Pause"
       },
       "stop": {
-        "name": "Test: Stop"
+        "name": "Stop"
       },
       "next": {
-        "name": "Test: Next"
+        "name": "Next"
       },
       "previous": {
-        "name": "Test: Previous"
+        "name": "Previous"
       },
       "fast_forward": {
-        "name": "Test: Fast forward"
+        "name": "Fast forward"
       },
       "rewind": {
-        "name": "Test: Rewind"
+        "name": "Rewind"
       },
       "repeat": {
-        "name": "Test: Repeat"
+        "name": "Repeat"
       },
       "subtitle": {
         "name": "Test: Subtitle"
       },
       "blue": {
-        "name": "Test: Blue key"
+        "name": "Blue key"
       },
       "green": {
-        "name": "Test: Green key"
+        "name": "Green key"
       },
       "red": {
-        "name": "Test: Red key"
+        "name": "Red key"
       },
       "yellow": {
-        "name": "Test: Yellow key"
+        "name": "Yellow key"
       },
       "power_off": {
         "name": "Power off"
+      },
+      "clear": {
+        "name": "Clear"
+      },
+      "speaker_level": {
+        "name": "Speaker level"
+      },
+      "sound_effect": {
+        "name": "Sound effect"
+      },
+      "sound_3d": {
+        "name": "3D sound"
+      },
+      "title_popup": {
+        "name": "Title / Pop-up"
+      },
+      "disc_menu": {
+        "name": "Disc menu"
+      },
+      "digit_0": {
+        "name": "0"
+      },
+      "digit_1": {
+        "name": "1"
+      },
+      "digit_2": {
+        "name": "2"
+      },
+      "digit_3": {
+        "name": "3"
+      },
+      "digit_4": {
+        "name": "4"
+      },
+      "digit_5": {
+        "name": "5"
+      },
+      "digit_6": {
+        "name": "6"
+      },
+      "digit_7": {
+        "name": "7"
+      },
+      "digit_8": {
+        "name": "8"
+      },
+      "digit_9": {
+        "name": "9"
       }
     }
   }

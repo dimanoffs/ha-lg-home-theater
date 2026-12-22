@@ -38,3 +38,17 @@ jobs:
             gh api "repos/$GH_REPO/contents/custom_components/lg_home_theater/manifest.json?ref=$GITHUB_SHA" --jq .content | base64 --decode | jq -e '.version == "0.1.0b4"'
             gh release create v0.1.0-beta.4 --target "$GITHUB_SHA" --title "0.1.0 Beta 4" --prerelease --latest=false --notes "Fix: already configured receivers can remain offline during Home Assistant startup; entities recover automatically when the receiver replies. Added local DNS hostname support for setup and reconfiguration. Existing IP configurations and commands unchanged. Enable pre-releases in Marketplace. 14 local tests passed; offline setup is tested with a mock Home Assistant coordinator. Full changelog: https://github.com/dimanoffs/ha-lg-home-theater/blob/main/CHANGELOG.md"
           fi
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test beta.5 before publication
+        run: |
+          python -m unittest discover -s tests -v
+          python -m compileall -q custom_components
+      - name: Publish beta.5 remote keys
+        run: |
+          if ! gh release view v0.1.0-beta.5 >/dev/null 2>&1; then
+            jq -e '.version == "0.1.0b5"' custom_components/lg_home_theater/manifest.json
+            gh release create v0.1.0-beta.5 --target "$GITHUB_SHA" --title "0.1.0 Beta 5" --prerelease --latest=false --notes "16 new remote buttons based on LG AV Remote captures, corrected FUNCTION and Optical / TV Sound names, confirmed color key mapping. Subtitle remains experimental. Existing entity unique IDs are preserved. New codes have not been separately hardware-tested in Home Assistant. Full changelog: https://github.com/dimanoffs/ha-lg-home-theater/blob/main/CHANGELOG.md"
+          fi

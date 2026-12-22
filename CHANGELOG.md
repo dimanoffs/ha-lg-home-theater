@@ -4,6 +4,20 @@
 
 Changes are listed newest first. Experimental controls are not advertised as verified hardware functions. All listed versions are pre-releases.
 
+## [0.1.0-beta.5](https://github.com/dimanoffs/ha-lg-home-theater/releases/tag/v0.1.0-beta.5) · 2026-12-22
+
+### Added
+- 16 remote buttons from LG AV Remote packet captures: digits 0–9, Clear, Speaker level, Sound effect, 3D sound, Title / Pop-up and Disc menu.
+- Regression tests for captured key codes and translations.
+
+### Changed
+- Correct labels: code 47 cycles sources (FUNCTION); code 77 switches Optical / TV Sound. Existing unique IDs and codes are unchanged.
+- Removed Test prefix from hardware-tested commands and captured color keys. Subtitle retains the Test label.
+
+### Verification
+- Previous commands confirmed on BH7530TB, except subtitle and color keys. New and color-key codes confirmed in LG AV Remote captures, not independently tested through HA.
+- Open/close, audio track, sleep and mic/echo remain unimplemented; no network power-on or actual volume/input state.
+
 ## [0.1.0-beta.4](https://github.com/dimanoffs/ha-lg-home-theater/releases/tag/v0.1.0-beta.4) · 2026-12-22
 
 ### Fixed

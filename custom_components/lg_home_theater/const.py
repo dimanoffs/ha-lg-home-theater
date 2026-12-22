@@ -5,9 +5,9 @@ KEY_POWER = 0x01
 KEY_VOLUME_UP = 0x18
 KEY_VOLUME_DOWN = 0x19
 
-# Candidates from LG UDAP 2.0 Annex A and observed identical LG soundbar
-# UDP framing. None of these commands has yet been verified on BH7530TB.
-TEST_KEYS = {
+# Existing mappings tested on BH7530TB, except subtitle (UDAP candidate).
+# Color keys and added keys are confirmed by LG AV Remote packet captures.
+REMOTE_KEYS = {
     "mute": (26, "mdi:volume-mute"),
     "input_next": (77, "mdi:swap-horizontal"),
     "input_menu": (47, "mdi:video-input-hdmi"),
@@ -32,4 +32,21 @@ TEST_KEYS = {
     "green": (30, "mdi:circle"),
     "red": (31, "mdi:circle"),
     "yellow": (32, "mdi:circle"),
+    # Captured LG AV Remote commands (BH7530TB).
+    "clear": (64, "mdi:backspace-outline"),
+    "speaker_level": (107, "mdi:speaker-multiple"),
+    "sound_effect": (106, "mdi:equalizer"),
+    "sound_3d": (87, "mdi:surround-sound"),
+    "title_popup": (63, "mdi:menu-open"),
+    "disc_menu": (66, "mdi:disc"),
+    "digit_0": (2, "mdi:numeric-0-box-outline"),
+    "digit_1": (3, "mdi:numeric-1-box-outline"),
+    "digit_2": (4, "mdi:numeric-2-box-outline"),
+    "digit_3": (5, "mdi:numeric-3-box-outline"),
+    "digit_4": (6, "mdi:numeric-4-box-outline"),
+    "digit_5": (7, "mdi:numeric-5-box-outline"),
+    "digit_6": (8, "mdi:numeric-6-box-outline"),
+    "digit_7": (9, "mdi:numeric-7-box-outline"),
+    "digit_8": (10, "mdi:numeric-8-box-outline"),
+    "digit_9": (11, "mdi:numeric-9-box-outline"),
 }

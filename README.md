@@ -8,11 +8,11 @@
 
 Experimental local integration for legacy LG AV Remote-compatible receivers. Not an official LG product.
 
-**Status:** 0.1.0-beta.4 (offline startup fix and hostname support; controls unchanged). Relative volume up/down confirmed with beta.1 on LG BH7530TB in Home Assistant 2026.12.3, and power off confirmed by directly sending the UDP key. New beta entities still need hardware testing. Other models are not verified.
+**Status:** 0.1.0-beta.5. Volume, power-off and the previously tested navigation, playback, mute and source buttons work on LG BH7530TB in Home Assistant 2026.12.3. Sixteen newly added keys and the four color keys match captured LG AV Remote commands; their operation through HA has not been separately tested. Subtitle remains experimental. Other models are not verified.
 
 ## Features
 - Relative volume up/down and power off via media player, plus a separate power-off button.
-- 24 independently testable candidate buttons for mute, inputs, navigation, playback, subtitles, repeat, and color keys.
+- 40 remote command buttons: mute, FUNCTION (cycle source), OPTICAL / TV SOUND (toggle), navigation, playback, repeat, color keys, digits 0–9, Clear, speaker level, sound effect, 3D sound, title/pop-up, disc menu and experimental subtitle.
 - Reachability and device capabilities via local polling.
 - UI setup and reconfiguration by IPv4 address or locally resolvable hostname, Russian/English translations and redacted diagnostics.
 - No cloud, credentials, or external dependencies.
@@ -36,23 +36,16 @@ The minimum declared Home Assistant version is 2026.12.0. Only the BH7530TB and 
 
 Set up and use the integration only on your own local devices. If the receiver stops responding even in LG AV Remote, check its network connection and restart the receiver.
 
-## One-pass hardware test
-Open the LG Home Theater device page in HA. Test each command separately and note the actual response on the receiver/TV. Test navigation in the receiver menu and playback commands while playing media. Input changes can interrupt ARC audio; restore ARC afterward. Test power off last. Do not use the test buttons in automations until their function is confirmed.
-- Volume +/-
-- Mute toggle; press again to restore sound
-- Cycle input and alternative input menu
-- Home, menu, back, directions, OK
-- Play, pause, stop, next, previous, fast-forward, rewind, repeat, subtitle
-- Four color keys, if applicable
-- Power off (last)
+## Hardware verification
+The original commands have been tested on BH7530TB except subtitle and the four color keys. The new commands and color keys match the official app's network packets. On other models, check the actual response in the relevant operating mode. Input changes can interrupt ARC audio; restore ARC afterward. Open/close, audio track, sleep and mic/echo have not been implemented; their network codes are not established.
 
 ## Protocol notes
 The LG AV Remote service uses UDP port 9741, a protobuf-style binary envelope and fragmented XML capabilities. The implementation uses independently observed wire messages. No LG application code or packet captures are included. Commands send a press and release; no per-command acknowledgement has been verified.
 
-Candidate keys for mute and input cycling use the identical packet framing reported in [Controlling an LG soundbar](https://desrablog.blogspot.com/2017/11/controlling-and-lg-soundbar.html). Other candidate key meanings use [LG UDAP 2.0 Service Profiles, Annex A](https://webostv.developer.lge.com/assets/netcast/NetCast-UDAP.pdf), a TV protocol document, not a guarantee of Blu-ray receiver compatibility. All 24 candidate buttons are explicitly labelled Test. A successful HA action indicates packet transmission, not actual execution.
+Initial key meanings came from [Controlling an LG soundbar](https://desrablog.blogspot.com/2017/11/controlling-and-lg-soundbar.html) and [LG UDAP 2.0 Service Profiles, Annex A](https://webostv.developer.lge.com/assets/netcast/NetCast-UDAP.pdf). The BH7530TB hardware test and LG AV Remote captures refined these mappings. Only subtitle still carries the Test label. A successful HA action indicates packet transmission, not actual execution.
 
 ## Development
-Run `python -m unittest discover -s tests -v` for standard-library protocol and loopback transport tests. The new HA entities still need an end-to-end hardware test in Home Assistant.
+Run `python -m unittest discover -s tests -v` for standard-library protocol and loopback transport tests. The new and color-key entities have not been independently hardware-tested in HA.
 
 ## License
 MIT.
