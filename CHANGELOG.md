@@ -4,6 +4,19 @@
 
 Changes are listed newest first. Experimental controls are not advertised as verified hardware functions. All listed versions are pre-releases.
 
+## [0.1.0-beta.6](https://github.com/dimanoffs/ha-lg-home-theater/releases/tag/v0.1.0-beta.6) · 2026-12-22
+
+### Added
+- Poll syncStatus: receiver mode, radio parameters, metadata and matching playback events. Poll every 10 seconds; capability fallback for receivers without status support.
+- Native playback controls and experimental stateful SmartShare media browser with validated indexed navigation and file selection.
+- Captured FUNCTION (108), INFO/MENU (45), next/previous track (53/54). Previously working codes remain available as alternatives.
+- Grouped and numbered button labels for logical ordering in the device page.
+- Parsing and transport tests, including malformed ampersands and stale media listings.
+
+### Limitations
+- New functionality is inferred from official app captures and software-tested; HA hardware testing remains outstanding. The browser controls the physical receiver menu, not arbitrary URLs or a full independent media library.
+- No absolute volume, true mute state, precise HDMI input, power-on, or guaranteed playback event delivery. Existing entity IDs retained; user-customized names may not follow default ordering.
+
 ## [0.1.0-beta.5](https://github.com/dimanoffs/ha-lg-home-theater/releases/tag/v0.1.0-beta.5) · 2026-12-22
 
 ### Added

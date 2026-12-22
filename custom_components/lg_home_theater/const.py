@@ -49,4 +49,9 @@ REMOTE_KEYS = {
     "digit_7": (9, "mdi:numeric-7-box-outline"),
     "digit_8": (10, "mdi:numeric-8-box-outline"),
     "digit_9": (11, "mdi:numeric-9-box-outline"),
+    # Additional commands captured from the official LG AV Remote app.
+    "function": (108, "mdi:video-input-hdmi"),
+    "info_menu": (45, "mdi:information-outline"),
+    "track_next": (53, "mdi:skip-next"),
+    "track_previous": (54, "mdi:skip-previous"),
 }

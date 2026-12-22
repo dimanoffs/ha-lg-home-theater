@@ -28,128 +28,140 @@
   },
   "entity": {
     "button": {
-      "mute": {
-        "name": "Mute toggle"
+      "power_off": {
+        "name": "01.01 Power: Power off"
       },
-      "input_next": {
-        "name": "Optical / TV sound"
+      "function": {
+        "name": "02.01 Source: FUNCTION"
       },
       "input_menu": {
-        "name": "Cycle source (FUNCTION)"
+        "name": "02.02 Source: Cycle source (alternative)"
       },
-      "home": {
-        "name": "Home"
+      "input_next": {
+        "name": "02.03 Source: Optical / TV sound"
       },
-      "menu": {
-        "name": "Info / Menu"
-      },
-      "back": {
-        "name": "Back"
-      },
-      "up": {
-        "name": "Up"
-      },
-      "down": {
-        "name": "Down"
-      },
-      "left": {
-        "name": "Left"
-      },
-      "right": {
-        "name": "Right"
-      },
-      "ok": {
-        "name": "OK"
-      },
-      "play": {
-        "name": "Play"
-      },
-      "pause": {
-        "name": "Pause"
-      },
-      "stop": {
-        "name": "Stop"
-      },
-      "next": {
-        "name": "Next"
-      },
-      "previous": {
-        "name": "Previous"
-      },
-      "fast_forward": {
-        "name": "Fast forward"
-      },
-      "rewind": {
-        "name": "Rewind"
-      },
-      "repeat": {
-        "name": "Repeat"
-      },
-      "subtitle": {
-        "name": "Test: Subtitle"
-      },
-      "blue": {
-        "name": "Blue key"
-      },
-      "green": {
-        "name": "Green key"
-      },
-      "red": {
-        "name": "Red key"
-      },
-      "yellow": {
-        "name": "Yellow key"
-      },
-      "power_off": {
-        "name": "Power off"
-      },
-      "clear": {
-        "name": "Clear"
+      "mute": {
+        "name": "03.01 Sound: Mute toggle"
       },
       "speaker_level": {
-        "name": "Speaker level"
+        "name": "03.02 Sound: Speaker level"
       },
       "sound_effect": {
-        "name": "Sound effect"
+        "name": "03.03 Sound: Sound effect"
       },
       "sound_3d": {
-        "name": "3D sound"
+        "name": "03.04 Sound: 3D sound"
+      },
+      "home": {
+        "name": "04.01 Navigation: Home"
+      },
+      "info_menu": {
+        "name": "04.02 Navigation: Info / Menu"
+      },
+      "menu": {
+        "name": "04.03 Navigation: Menu (alternative)"
+      },
+      "up": {
+        "name": "04.04 Navigation: Up"
+      },
+      "down": {
+        "name": "04.05 Navigation: Down"
+      },
+      "left": {
+        "name": "04.06 Navigation: Left"
+      },
+      "right": {
+        "name": "04.07 Navigation: Right"
+      },
+      "ok": {
+        "name": "04.08 Navigation: OK"
+      },
+      "back": {
+        "name": "04.09 Navigation: Back"
       },
       "title_popup": {
-        "name": "Title / Pop-up"
+        "name": "04.10 Navigation: Title / Pop-up"
       },
       "disc_menu": {
-        "name": "Disc menu"
+        "name": "04.11 Navigation: Disc menu"
+      },
+      "play": {
+        "name": "05.01 Playback: Play"
+      },
+      "pause": {
+        "name": "05.02 Playback: Pause"
+      },
+      "stop": {
+        "name": "05.03 Playback: Stop"
+      },
+      "track_previous": {
+        "name": "05.04 Playback: Previous track (app)"
+      },
+      "previous": {
+        "name": "05.05 Playback: Previous (alternative)"
+      },
+      "track_next": {
+        "name": "05.06 Playback: Next track (app)"
+      },
+      "next": {
+        "name": "05.07 Playback: Next (alternative)"
+      },
+      "rewind": {
+        "name": "05.08 Playback: Rewind"
+      },
+      "fast_forward": {
+        "name": "05.09 Playback: Fast forward"
+      },
+      "repeat": {
+        "name": "05.10 Playback: Repeat"
+      },
+      "subtitle": {
+        "name": "05.11 Playback: Subtitle (Test)"
       },
       "digit_0": {
-        "name": "0"
+        "name": "06.01 Number: 0"
       },
       "digit_1": {
-        "name": "1"
+        "name": "06.02 Number: 1"
       },
       "digit_2": {
-        "name": "2"
+        "name": "06.03 Number: 2"
       },
       "digit_3": {
-        "name": "3"
+        "name": "06.04 Number: 3"
       },
       "digit_4": {
-        "name": "4"
+        "name": "06.05 Number: 4"
       },
       "digit_5": {
-        "name": "5"
+        "name": "06.06 Number: 5"
       },
       "digit_6": {
-        "name": "6"
+        "name": "06.07 Number: 6"
       },
       "digit_7": {
-        "name": "7"
+        "name": "06.08 Number: 7"
       },
       "digit_8": {
-        "name": "8"
+        "name": "06.09 Number: 8"
       },
       "digit_9": {
-        "name": "9"
+        "name": "06.10 Number: 9"
+      },
+      "clear": {
+        "name": "06.11 Number: Clear"
+      },
+      "red": {
+        "name": "07.01 Color: Red"
+      },
+      "green": {
+        "name": "07.02 Color: Green"
+      },
+      "yellow": {
+        "name": "07.03 Color: Yellow"
+      },
+      "blue": {
+        "name": "07.04 Color: Blue / Mono stereo"
       }
     }
   }

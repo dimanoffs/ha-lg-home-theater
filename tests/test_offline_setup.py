@@ -56,7 +56,7 @@ class SetupTests(unittest.IsolatedAsyncioTestCase):
             api = importlib.import_module("lg_setup_test.api")
             client = types.SimpleNamespace(capabilities=AsyncMock(side_effect=[
                 api.LGError("receiver offline"), {"services": ["netrcu"]},
-                api.LGError("receiver offline")]))
+                api.LGError("receiver offline")]), status=AsyncMock(side_effect=[{"mode": "radio"}, api.LGError("receiver offline")]))
             hass = types.SimpleNamespace(data={}, config_entries=types.SimpleNamespace(
                 async_forward_entry_setups=AsyncMock()))
             entry = types.SimpleNamespace(data={"host": "192.0.2.10"})
@@ -66,7 +66,7 @@ class SetupTests(unittest.IsolatedAsyncioTestCase):
                 entry, ["media_player", "button"])
             self.assertFalse(entry.runtime_data.last_update_success)
             self.assertIsNone(entry.runtime_data.data)
-            self.assertEqual(entry.runtime_data.update_interval.total_seconds(), 30)
+            self.assertEqual(entry.runtime_data.update_interval.total_seconds(), 10)
             await entry.runtime_data.async_refresh()
             self.assertTrue(entry.runtime_data.last_update_success)
             await entry.runtime_data.async_refresh()

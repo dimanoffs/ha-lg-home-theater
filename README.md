@@ -8,16 +8,17 @@
 
 Experimental local integration for legacy LG AV Remote-compatible receivers. Not an official LG product.
 
-**Status:** 0.1.0-beta.5. Volume, power-off and the previously tested navigation, playback, mute and source buttons work on LG BH7530TB in Home Assistant 2026.12.3. Sixteen newly added keys and the four color keys match captured LG AV Remote commands; their operation through HA has not been separately tested. Subtitle remains experimental. Other models are not verified.
+**Status:** 0.1.0-beta.6. Earlier remote buttons were tested on LG BH7530TB. Newly captured commands, status polling and SmartShare browsing are based on LG AV Remote network observations and automated tests, not yet tested end-to-end in HA. Subtitle remains experimental.
 
 ## Features
 - Relative volume up/down and power off via media player, plus a separate power-off button.
-- 40 remote command buttons: mute, FUNCTION (cycle source), OPTICAL / TV SOUND (toggle), navigation, playback, repeat, color keys, digits 0–9, Clear, speaker level, sound effect, 3D sound, title/pop-up, disc menu and experimental subtitle.
-- Reachability and device capabilities via local polling.
+- 44 remote command buttons (grouped by function; original entity IDs retained): mute, FUNCTION (cycle source), OPTICAL / TV SOUND (toggle), navigation, playback, repeat, color keys, digits 0–9, Clear, speaker level, sound effect, 3D sound, title/pop-up, disc menu and experimental subtitle.
+- Reachability and device capabilities via local polling; receiver mode, FM frequency/preset/stereo, media title/duration and playback position/state when matching notifications are received.
+- Native media player playback controls and an experimental stateful SmartShare media browser.
 - UI setup and reconfiguration by IPv4 address or locally resolvable hostname, Russian/English translations and redacted diagnostics.
 - No cloud, credentials, or external dependencies.
 
-Already configured receivers can be offline during a Home Assistant restart; the integration loads and polls every 30 seconds. No absolute volume, confirmed mute/input/playback state, or network power-on. A non-responding receiver is unavailable; this does not prove that it is powered off. Network power-on (including standard Wake-on-LAN) was not successful on the tested BH7530TB. HDMI-CEC can wake the receiver independently.
+Already configured receivers can be offline during a Home Assistant restart; the integration loads and polls every 10 seconds. No absolute volume, confirmed mute state, precise HDMI input, or network power-on. A non-responding receiver is unavailable; this does not prove that it is powered off. Network power-on (including standard Wake-on-LAN) was not successful on the tested BH7530TB. HDMI-CEC can wake the receiver independently.
 
 ## Install or upgrade via Marketplace / HACS
 
@@ -36,6 +37,9 @@ The minimum declared Home Assistant version is 2026.12.0. Only the BH7530TB and 
 
 Set up and use the integration only on your own local devices. If the receiver stops responding even in LG AV Remote, check its network connection and restart the receiver.
 
+## SmartShare media browser
+Open the receiver's media browser. It shows the current receiver menu. Select Home / SmartShare to open Home, then MyStorage/DLNA, browse folders/categories and play a music or video item. Browsing changes the physical receiver UI. The browser only accepts items from its live listing; if another controller changes the menu or you navigate back to a cached HA page, reopen the browser. No arbitrary URLs, queueing, standalone media server discovery or photos playback yet. Short status replies indicate unknown mode, not a confirmed HDMI input. Playback state/position are exposed only when matching event data is received; duration/title come from status XML. Polling is not a continuous connection.
+
 ## Hardware verification
 The original commands have been tested on BH7530TB except subtitle and the four color keys. The new commands and color keys match the official app's network packets. On other models, check the actual response in the relevant operating mode. Input changes can interrupt ARC audio; restore ARC afterward. Open/close, audio track, sleep and mic/echo have not been implemented; their network codes are not established.
 
@@ -45,7 +49,7 @@ The LG AV Remote service uses UDP port 9741, a protobuf-style binary envelope an
 Initial key meanings came from [Controlling an LG soundbar](https://desrablog.blogspot.com/2017/11/controlling-and-lg-soundbar.html) and [LG UDAP 2.0 Service Profiles, Annex A](https://webostv.developer.lge.com/assets/netcast/NetCast-UDAP.pdf). The BH7530TB hardware test and LG AV Remote captures refined these mappings. Only subtitle still carries the Test label. A successful HA action indicates packet transmission, not actual execution.
 
 ## Development
-Run `python -m unittest discover -s tests -v` for standard-library protocol and loopback transport tests. The new and color-key entities have not been independently hardware-tested in HA.
+Run `python -m unittest discover -s tests -v` for standard-library protocol and loopback transport tests. The new and color-key entities and SmartShare functions have not been independently hardware-tested in HA.
 
 ## License
 MIT.
