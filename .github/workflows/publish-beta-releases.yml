@@ -58,3 +58,9 @@ jobs:
             jq -e '.version == "0.1.0b6"' custom_components/lg_home_theater/manifest.json
             gh release create v0.1.0-beta.6 --target "$GITHUB_SHA" --title "0.1.0 Beta 6" --prerelease --latest=false --notes "Status polling, native playback controls, experimental SmartShare browser, captured FUNCTION and INFO/MENU and track keys, logical button ordering. Existing working codes retained. Hardware testing in HA still required. Full changelog: https://github.com/dimanoffs/ha-lg-home-theater/blob/main/CHANGELOG.md"
           fi
+      - name: Publish beta.7 entity ID migration
+        run: |
+          if ! gh release view v0.1.0-beta.7 >/dev/null 2>&1; then
+            jq -e '.version == "0.1.0b7"' custom_components/lg_home_theater/manifest.json
+            gh release create v0.1.0-beta.7 --target "$GITHUB_SHA" --title "0.1.0 Beta 7" --prerelease --latest=false --notes "Stable English entity IDs, semantic keys and automatic scoped registry migration. Command codes unchanged. Existing references to renamed entities may need updating; downgrade after config entry migration is unsupported. Full changelog: https://github.com/dimanoffs/ha-lg-home-theater/blob/main/CHANGELOG.md"
+          fi

@@ -4,6 +4,17 @@
 
 Changes are listed newest first. Experimental controls are not advertised as verified hardware functions. All listed versions are pre-releases.
 
+## [0.1.0-beta.7](https://github.com/dimanoffs/ha-lg-home-theater/releases/tag/v0.1.0-beta.7) · 2026-12-23
+
+### Changed
+- Language-independent English entity IDs for the media player and all 45 buttons, with semantic command keys and distinct prefixes for multiple receivers.
+- Automatic registry migration preserves existing device identity and entity settings, renames legacy entries and removes known duplicates within the same config entry.
+- Command codes, button ordering and functionality unchanged.
+
+### Verification
+- Automated registry migration and protocol regression tests. Live Home Assistant migration still requires verification.
+- Existing references to renamed entities may need updating. Downgrade to older betas after config entry migration is unsupported.
+
 ## [0.1.0-beta.6](https://github.com/dimanoffs/ha-lg-home-theater/releases/tag/v0.1.0-beta.6) · 2026-12-22
 
 ### Added

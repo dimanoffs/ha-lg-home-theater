@@ -16,6 +16,9 @@ async def async_setup_entry(hass, entry):
     """Set up a device from a config entry."""
     from .coordinator import LGCoordinator
     from .api import LGClient
+    from .registry import ensure_registry_entries
+
+    ensure_registry_entries(hass, entry)
 
     client = LGClient(entry.data["host"], get_lock(hass))
     coordinator = LGCoordinator(hass, entry, client)
@@ -30,3 +33,15 @@ async def async_setup_entry(hass, entry):
 async def async_unload_entry(hass, entry):
     """Unload device platforms."""
     return await hass.config_entries.async_unload_platforms(entry, PLATFORMS)
+
+
+async def async_migrate_entry(hass, entry):
+    """Apply the one-time ID migration before loading entities."""
+    if entry.version > 2:
+        return False
+    if entry.version == 1:
+        from .registry import migrate_registry
+
+        migrate_registry(hass, entry)
+        hass.config_entries.async_update_entry(entry, version=2)
+    return True

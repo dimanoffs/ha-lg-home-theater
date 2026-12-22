@@ -16,5 +16,5 @@ async def async_get_config_entry_diagnostics(hass, entry):
         "power_off_supported": True,
         "power_on_supported": False,
         "remote_keys": {name: key for name, (key, _) in REMOTE_KEYS.items()},
-        "experimental_keys": {"subtitle": REMOTE_KEYS["subtitle"][0]},
+        "experimental_keys": {"playback_subtitle": REMOTE_KEYS["playback_subtitle"][0]},
     }

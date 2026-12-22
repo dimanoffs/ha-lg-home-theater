@@ -60,7 +60,9 @@ class SetupTests(unittest.IsolatedAsyncioTestCase):
             hass = types.SimpleNamespace(data={}, config_entries=types.SimpleNamespace(
                 async_forward_entry_setups=AsyncMock()))
             entry = types.SimpleNamespace(data={"host": "192.0.2.10"})
-            with patch.object(api, "LGClient", return_value=client):
+            registry = types.ModuleType("lg_setup_test.registry")
+            registry.ensure_registry_entries = lambda *args: None
+            with patch.object(api, "LGClient", return_value=client), patch.dict(sys.modules, {"lg_setup_test.registry": registry}):
                 self.assertTrue(await integration.async_setup_entry(hass, entry))
             hass.config_entries.async_forward_entry_setups.assert_awaited_once_with(
                 entry, ["media_player", "button"])

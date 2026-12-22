@@ -95,13 +95,13 @@ class ProtocolTests(unittest.TestCase):
                 packet = api.key_packet(key, state)
                 self.assertEqual((packet[11], packet[13]), (key, state))
         self.assertEqual(api.key_packet(const.KEY_POWER, 2).hex(), "080312002a080801120408011002")
-        self.assertEqual(api.key_packet(const.REMOTE_KEYS["mute"][0], 1).hex(), "080312002a0808011204081a1001")
-        self.assertEqual(api.key_packet(const.REMOTE_KEYS["input_next"][0], 2).hex(), "080312002a0808011204084d1002")
+        self.assertEqual(api.key_packet(const.REMOTE_KEYS["audio_mute_toggle"][0], 1).hex(), "080312002a0808011204081a1001")
+        self.assertEqual(api.key_packet(const.REMOTE_KEYS["source_optical_tv_sound"][0], 2).hex(), "080312002a0808011204084d1002")
 
     def test_captured_key_codes(self):
-        expected = {"function": 108, "info_menu": 45, "track_next": 53, "track_previous": 54, "clear": 64, "speaker_level": 107, "sound_effect": 106,
-                    "sound_3d": 87, "title_popup": 63, "disc_menu": 66,
-                    "red": 31, "green": 30, "yellow": 32, "blue": 29}
+        expected = {"source_function": 108, "navigation_info_menu": 45, "playback_next_track": 53, "playback_previous_track": 54, "digit_clear": 64, "audio_speaker_level": 107, "audio_sound_effect": 106,
+                    "audio_3d_sound": 87, "disc_title_popup": 63, "disc_menu": 66,
+                    "color_red": 31, "color_green": 30, "color_yellow": 32, "color_blue": 29}
         expected.update({f"digit_{i}": i + 2 for i in range(10)})
         for name, code in expected.items():
             with self.subTest(name=name):
@@ -119,7 +119,7 @@ class ProtocolTests(unittest.TestCase):
                 labels = json.loads((root / path).read_text(encoding="utf-8"))["entity"]["button"]
                 self.assertEqual(set(labels), expected)
                 self.assertEqual({key for key, label in labels.items()
-                                  if label["name"].endswith(("(Test)", "(Тест)"))}, {"subtitle"})
+                                  if label["name"].endswith(("(Test)", "(Тест)"))}, {"playback_subtitle"})
 
     def test_invalid_key(self):
         for key, state in ((-1, 1), (128, 1), (1, 3)):
@@ -227,7 +227,7 @@ class UDPTests(unittest.IsolatedAsyncioTestCase):
         await asyncio.gather(self.client.send_key(25), server())
 
     async def test_power_and_remote_keys(self):
-        keys = [const.KEY_POWER, const.REMOTE_KEYS["mute"][0], const.REMOTE_KEYS["input_next"][0]]
+        keys = [const.KEY_POWER, const.REMOTE_KEYS["audio_mute_toggle"][0], const.REMOTE_KEYS["source_optical_tv_sound"][0]]
         async def server():
             loop = asyncio.get_running_loop()
             for key in keys:

@@ -8,11 +8,11 @@
 
 Experimental local integration for legacy LG AV Remote-compatible receivers. Not an official LG product.
 
-**Status:** 0.1.0-beta.6. Earlier remote buttons were tested on LG BH7530TB. Newly captured commands, status polling and SmartShare browsing are based on LG AV Remote network observations and automated tests, not yet tested end-to-end in HA. Subtitle remains experimental.
+**Status:** 0.1.0-beta.7. Earlier remote buttons were tested on LG BH7530TB. Newly captured commands, status polling and SmartShare browsing are based on LG AV Remote network observations and automated tests, not yet tested end-to-end in HA. Subtitle remains experimental.
 
 ## Features
 - Relative volume up/down and power off via media player, plus a separate power-off button.
-- 44 remote command buttons (grouped by function; original entity IDs retained): mute, FUNCTION (cycle source), OPTICAL / TV SOUND (toggle), navigation, playback, repeat, color keys, digits 0–9, Clear, speaker level, sound effect, 3D sound, title/pop-up, disc menu and experimental subtitle.
+- 44 remote command buttons (grouped by function; stable English entity IDs): mute, FUNCTION (cycle source), OPTICAL / TV SOUND (toggle), navigation, playback, repeat, color keys, digits 0–9, Clear, speaker level, sound effect, 3D sound, title/pop-up, disc menu and experimental subtitle.
 - Reachability and device capabilities via local polling; receiver mode, FM frequency/preset/stereo, media title/duration and playback position/state when matching notifications are received.
 - Native media player playback controls and an experimental stateful SmartShare media browser.
 - UI setup and reconfiguration by IPv4 address or locally resolvable hostname, Russian/English translations and redacted diagnostics.
@@ -36,6 +36,9 @@ The minimum declared Home Assistant version is 2026.12.0. Only the BH7530TB and 
 4. A DHCP reservation remains recommended for IP-based setup. Hostname-based setup requires local DNS (or mDNS if supported by HA) and one unicast IPv4 address. The name is resolved before each exchange; IPv6-only names are not supported. UDP port 9741 must be reachable in the LAN, and local port 9741 must be available to Home Assistant. Do not expose the port to the internet.
 
 Set up and use the integration only on your own local devices. If the receiver stops responding even in LG AV Remote, check its network connection and restart the receiver.
+
+## Entity identifiers
+Entity IDs use a language-independent prefix, e.g. `media_player.lg_home_theater` and `button.lg_home_theater_navigation_up`. Additional receivers receive a distinct numbered prefix. Beta 7 migrates legacy registry entries in place and removes known duplicate legacy records belonging to the same receiver. Existing device identity is preserved. Update any external references to former entity IDs if needed. Downgrading to earlier betas is not supported after the config entry migration.
 
 ## SmartShare media browser
 Open the receiver's media browser. It shows the current receiver menu. Select Home / SmartShare to open Home, then MyStorage/DLNA, browse folders/categories and play a music or video item. Browsing changes the physical receiver UI. The browser only accepts items from its live listing; if another controller changes the menu or you navigate back to a cached HA page, reopen the browser. No arbitrary URLs, queueing, standalone media server discovery or photos playback yet. Short status replies indicate unknown mode, not a confirmed HDMI input. Playback state/position are exposed only when matching event data is received; duration/title come from status XML. Polling is not a continuous connection.

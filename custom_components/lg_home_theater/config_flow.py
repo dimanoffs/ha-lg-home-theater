@@ -12,7 +12,7 @@ from .host import normalize_host
 class LGConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
     """Configure a local IPv4 address or hostname."""
 
-    VERSION = 1
+    VERSION = 2
 
     async def _host_in_use(self, client, exclude_entry_id=None):
         """Detect aliases of an already configured, currently resolvable address."""

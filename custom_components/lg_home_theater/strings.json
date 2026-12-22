@@ -31,91 +31,91 @@
       "power_off": {
         "name": "01.01 Power: Power off"
       },
-      "function": {
+      "source_function": {
         "name": "02.01 Source: FUNCTION"
       },
-      "input_menu": {
+      "source_cycle_alternative": {
         "name": "02.02 Source: Cycle source (alternative)"
       },
-      "input_next": {
+      "source_optical_tv_sound": {
         "name": "02.03 Source: Optical / TV sound"
       },
-      "mute": {
+      "audio_mute_toggle": {
         "name": "03.01 Sound: Mute toggle"
       },
-      "speaker_level": {
+      "audio_speaker_level": {
         "name": "03.02 Sound: Speaker level"
       },
-      "sound_effect": {
+      "audio_sound_effect": {
         "name": "03.03 Sound: Sound effect"
       },
-      "sound_3d": {
+      "audio_3d_sound": {
         "name": "03.04 Sound: 3D sound"
       },
-      "home": {
+      "navigation_home": {
         "name": "04.01 Navigation: Home"
       },
-      "info_menu": {
+      "navigation_info_menu": {
         "name": "04.02 Navigation: Info / Menu"
       },
-      "menu": {
+      "navigation_menu_alternative": {
         "name": "04.03 Navigation: Menu (alternative)"
       },
-      "up": {
+      "navigation_up": {
         "name": "04.04 Navigation: Up"
       },
-      "down": {
+      "navigation_down": {
         "name": "04.05 Navigation: Down"
       },
-      "left": {
+      "navigation_left": {
         "name": "04.06 Navigation: Left"
       },
-      "right": {
+      "navigation_right": {
         "name": "04.07 Navigation: Right"
       },
-      "ok": {
+      "navigation_enter": {
         "name": "04.08 Navigation: OK"
       },
-      "back": {
+      "navigation_back": {
         "name": "04.09 Navigation: Back"
       },
-      "title_popup": {
+      "disc_title_popup": {
         "name": "04.10 Navigation: Title / Pop-up"
       },
       "disc_menu": {
         "name": "04.11 Navigation: Disc menu"
       },
-      "play": {
+      "playback_play": {
         "name": "05.01 Playback: Play"
       },
-      "pause": {
+      "playback_pause": {
         "name": "05.02 Playback: Pause"
       },
-      "stop": {
+      "playback_stop": {
         "name": "05.03 Playback: Stop"
       },
-      "track_previous": {
+      "playback_previous_track": {
         "name": "05.04 Playback: Previous track (app)"
       },
-      "previous": {
+      "playback_previous_alternative": {
         "name": "05.05 Playback: Previous (alternative)"
       },
-      "track_next": {
+      "playback_next_track": {
         "name": "05.06 Playback: Next track (app)"
       },
-      "next": {
+      "playback_next_alternative": {
         "name": "05.07 Playback: Next (alternative)"
       },
-      "rewind": {
+      "playback_rewind": {
         "name": "05.08 Playback: Rewind"
       },
-      "fast_forward": {
+      "playback_fast_forward": {
         "name": "05.09 Playback: Fast forward"
       },
-      "repeat": {
+      "playback_repeat": {
         "name": "05.10 Playback: Repeat"
       },
-      "subtitle": {
+      "playback_subtitle": {
         "name": "05.11 Playback: Subtitle (Test)"
       },
       "digit_0": {
@@ -148,19 +148,19 @@
       "digit_9": {
         "name": "06.10 Number: 9"
       },
-      "clear": {
+      "digit_clear": {
         "name": "06.11 Number: Clear"
       },
-      "red": {
+      "color_red": {
         "name": "07.01 Color: Red"
       },
-      "green": {
+      "color_green": {
         "name": "07.02 Color: Green"
       },
-      "yellow": {
+      "color_yellow": {
         "name": "07.03 Color: Yellow"
       },
-      "blue": {
+      "color_blue": {
         "name": "07.04 Color: Blue / Mono stereo"
       }
     }

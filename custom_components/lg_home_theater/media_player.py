@@ -120,20 +120,20 @@ class LGMediaPlayer(CoordinatorEntity, MediaPlayerEntity):
         await self._key(KEY_POWER, True)
 
     async def async_media_play(self):
-        await self._key(REMOTE_KEYS["play"][0], True)
+        await self._key(REMOTE_KEYS["playback_play"][0], True)
 
     async def async_media_pause(self):
-        await self._key(REMOTE_KEYS["pause"][0], True)
+        await self._key(REMOTE_KEYS["playback_pause"][0], True)
 
     async def async_media_stop(self):
-        await self._key(REMOTE_KEYS["stop"][0], True)
+        await self._key(REMOTE_KEYS["playback_stop"][0], True)
 
     async def async_media_next_track(self):
-        key = "track_next" if self._status.get("mediaType") == "MUSIC" and self._status.get("mode") == "playback" else "next"
+        key = "playback_next_track" if self._status.get("mediaType") == "MUSIC" and self._status.get("mode") == "playback" else "playback_next_alternative"
         await self._key(REMOTE_KEYS[key][0], True)
 
     async def async_media_previous_track(self):
-        key = "track_previous" if self._status.get("mediaType") == "MUSIC" and self._status.get("mode") == "playback" else "previous"
+        key = "playback_previous_track" if self._status.get("mediaType") == "MUSIC" and self._status.get("mode") == "playback" else "playback_previous_alternative"
         await self._key(REMOTE_KEYS[key][0], True)
 
     @staticmethod
@@ -150,7 +150,7 @@ class LGMediaPlayer(CoordinatorEntity, MediaPlayerEntity):
         client = self.coordinator.client
         try:
             if media_content_id == "lg:home":
-                await client.send_key(REMOTE_KEYS["home"][0])
+                await client.send_key(REMOTE_KEYS["navigation_home"][0])
                 # Explicit user request to open the physical receiver menu.
                 await asyncio.sleep(0.7)
                 status = await client.status()

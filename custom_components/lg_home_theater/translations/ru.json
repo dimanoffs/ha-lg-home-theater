@@ -31,91 +31,91 @@
       "power_off": {
         "name": "01.01 Питание: Выключить"
       },
-      "function": {
+      "source_function": {
         "name": "02.01 Источник: FUNCTION"
       },
-      "input_menu": {
+      "source_cycle_alternative": {
         "name": "02.02 Источник: Переключение источника (альт.)"
       },
-      "input_next": {
+      "source_optical_tv_sound": {
         "name": "02.03 Источник: Оптический вход / Звук ТВ"
       },
-      "mute": {
+      "audio_mute_toggle": {
         "name": "03.01 Звук: Отключить / вернуть звук"
       },
-      "speaker_level": {
+      "audio_speaker_level": {
         "name": "03.02 Звук: Уровень колонок"
       },
-      "sound_effect": {
+      "audio_sound_effect": {
         "name": "03.03 Звук: Звуковой эффект"
       },
-      "sound_3d": {
+      "audio_3d_sound": {
         "name": "03.04 Звук: Объемный звук (3D Sound)"
       },
-      "home": {
+      "navigation_home": {
         "name": "04.01 Навигация: Главное меню"
       },
-      "info_menu": {
+      "navigation_info_menu": {
         "name": "04.02 Навигация: Информация / Меню"
       },
-      "menu": {
+      "navigation_menu_alternative": {
         "name": "04.03 Навигация: Меню (альт.)"
       },
-      "up": {
+      "navigation_up": {
         "name": "04.04 Навигация: Вверх"
       },
-      "down": {
+      "navigation_down": {
         "name": "04.05 Навигация: Вниз"
       },
-      "left": {
+      "navigation_left": {
         "name": "04.06 Навигация: Влево"
       },
-      "right": {
+      "navigation_right": {
         "name": "04.07 Навигация: Вправо"
       },
-      "ok": {
+      "navigation_enter": {
         "name": "04.08 Навигация: ОК"
       },
-      "back": {
+      "navigation_back": {
         "name": "04.09 Навигация: Назад"
       },
-      "title_popup": {
+      "disc_title_popup": {
         "name": "04.10 Навигация: Меню заголовка / Pop-up"
       },
       "disc_menu": {
         "name": "04.11 Навигация: Меню диска"
       },
-      "play": {
+      "playback_play": {
         "name": "05.01 Воспроизведение: Воспроизведение"
       },
-      "pause": {
+      "playback_pause": {
         "name": "05.02 Воспроизведение: Пауза"
       },
-      "stop": {
+      "playback_stop": {
         "name": "05.03 Воспроизведение: Стоп"
       },
-      "track_previous": {
+      "playback_previous_track": {
         "name": "05.04 Воспроизведение: Предыдущий трек (приложение)"
       },
-      "previous": {
+      "playback_previous_alternative": {
         "name": "05.05 Воспроизведение: Предыдущий (альт.)"
       },
-      "track_next": {
+      "playback_next_track": {
         "name": "05.06 Воспроизведение: Следующий трек (приложение)"
       },
-      "next": {
+      "playback_next_alternative": {
         "name": "05.07 Воспроизведение: Следующий (альт.)"
       },
-      "rewind": {
+      "playback_rewind": {
         "name": "05.08 Воспроизведение: Перемотка назад"
       },
-      "fast_forward": {
+      "playback_fast_forward": {
         "name": "05.09 Воспроизведение: Перемотка вперед"
       },
-      "repeat": {
+      "playback_repeat": {
         "name": "05.10 Воспроизведение: Повтор"
       },
-      "subtitle": {
+      "playback_subtitle": {
         "name": "05.11 Воспроизведение: Субтитры (Тест)"
       },
       "digit_0": {
@@ -148,19 +148,19 @@
       "digit_9": {
         "name": "06.10 Цифра: 9"
       },
-      "clear": {
+      "digit_clear": {
         "name": "06.11 Цифра: Очистить"
       },
-      "red": {
+      "color_red": {
         "name": "07.01 Цвет: Красная"
       },
-      "green": {
+      "color_green": {
         "name": "07.02 Цвет: Зеленая"
       },
-      "yellow": {
+      "color_yellow": {
         "name": "07.03 Цвет: Желтая"
       },
-      "blue": {
+      "color_blue": {
         "name": "07.04 Цвет: Синяя / Моно-стерео"
       }
     }
